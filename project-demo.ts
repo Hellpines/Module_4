@@ -2,12 +2,15 @@ const age: number = 19;
 const userName: string = "Ilya";
 const isStudent: boolean = true;
 
-const product: { id: number; name: string } = { id: 1, name: "milk" };
+const product: { id: number; name: string } = { 
+    id: 1, 
+    name: "milk" 
+};
+
 const prices: number[] = [100, 200, 748];
 
 const userRole: [number, string] = [1, "Admin"];
 
-let anyTest: any = "test";
 let unknownTest: unknown = 2026;
 
 function logInfo(): void { 
@@ -31,10 +34,12 @@ enum Direction {
 let moveDirection: Direction = Direction.Up;
 
 type ID = string | number;
+
 interface Point { 
     x: number; 
-    y: number; 
+    y: number;
 }
+
 interface ColorPoint extends Point { 
     color: string; 
 }
@@ -60,7 +65,7 @@ interface Square {
 
 interface Circle { 
     kind: "circle"; 
-    radius: number; 
+    radius: number;
 }
 
 function getArea(shape: Square | Circle) {
@@ -77,9 +82,11 @@ function multiply(a: number, b: number): number {
 
 class Animal {
     name: string;
+
     constructor(name: string) { 
         this.name = name; 
     }
+
     makeSound(): void { 
         console.log("Rrrr"); 
     }
@@ -102,20 +109,24 @@ class Box<T> {
 
 const numberBox = new Box<number>(100);
 
-
 let someRawValue: unknown = "Hello TS";
 let strLength: number = (someRawValue as string).length;
 
-interface Todo { title: string; description: string; }
+interface Todo { 
+    title: string; 
+    description: string 
+}
 
 const partialTodo: Partial<Todo> = { 
     title: "Buy milk" 
 };
 
 const requiredTodo: Required<Todo> = { 
-    title: "Work", description: "Hard" 
+    title: "Work", 
+    description: "Hard" 
 };
 
 const readonlyTodo: Readonly<Todo> = { 
-    title: "Done", description: "No edits" 
+    title: "Done", 
+    description: "No edits" 
 };

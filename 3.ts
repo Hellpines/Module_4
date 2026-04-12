@@ -3,7 +3,7 @@
 Intro:
 
     Since we already have some of the additional
-    information about our users, it's a good idea
+    information about our users, it"s a good idea
     to output it in a nice way.
 
 Exercise:
@@ -32,34 +32,36 @@ export type Person = User | Admin;
 
 export const persons: Person[] = [
     {
-        name: 'Max Mustermann',
+        name: "Max Mustermann",
         age: 25,
-        occupation: 'Chimney sweep'
+        occupation: "Chimney sweep"
     },
     {
-        name: 'Jane Doe',
+        name: "Jane Doe",
         age: 32,
-        role: 'Administrator'
+        role: "Administrator"
     },
     {
-        name: 'Kate Müller',
+        name: "Kate Müller",
         age: 23,
-        occupation: 'Astronaut'
+        occupation: "Astronaut"
     },
     {
-        name: 'Bruce Willis',
+        name: "Bruce Willis",
         age: 64,
-        role: 'World saver'
+        role: "World saver"
     }
 ];
 
 export function logPerson(person: Person) {
     let additionalInformation: string;
-    if ('role' in person) {
+    
+    if ("role" in person) {
         additionalInformation = person.role;
     } else {
         additionalInformation = person.occupation;
     }
+
     console.log(` - ${person.name}, ${person.age}, ${additionalInformation}`);
 }
 

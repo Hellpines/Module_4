@@ -1,21 +1,4 @@
 /*
-
-Welcome to:
-
-    ................................................................
-    .                                                              .
-    .     ####################    ####################      E      .
-    .     ####################    ####################      X      .
-    .             ####            ####                      E      .
-    .             ####            ####                      R      .
-    .             ####            ####################      C      .
-    .             ####                            ####      I      .
-    .             ####                            ####      S      .
-    .             ####            ####################      E      .
-    .             ####            ####################      S      .
-    .                                                              .
-    ................................................................
-
     The goal: Let everyone play with many different TypeScript features
     and get an overview of TypeScript capabilities and principles.
 
@@ -34,31 +17,9 @@ Welcome to:
 
         1. Avoid using "any" type at all costs.
         2. Difficulty quickly grows one exercise after another.
-        3. Feel free to send pull requests if you've come up
-           with improvements!
+        3. Feel free to send pull requests if you"ve come up with improvements!
         4. Provide feedback to the creator of these exercises.
         5. Enjoy.
-
-Brief UI guide:
-
-    +--------------------------------------------------------------+
-    | TypeScript exercises                                         |
-    +--------------------------------------------------------------+
-    | Exercises 1·2·3·4...   << Navigate through exercises >>      |
-    +---------------+----------------------------------------------+
-    | Files         | file.ts   << Filename and status >>          |
-    +---------------+----------------------------------------------+
-    | file.ts       | 1  import {x} from 'y';                      |
-    | dir           | 2                                            |
-    |   sub.ts      | 3                                            |
-    |               |                                              |
-    | << Current    |   << Currently selected file code editor >>  |
-    | exercise file |                                              |
-    | structure >>  +----------------------------------------------+
-    |               |                                              |
-    |               |   << Errors to fix in order to proceed >>    |
-    |               |                                              |
-    +---------------+----------------------------------------------+
 
 Intro:
 
@@ -76,7 +37,7 @@ Exercise:
 
 */
 
-export type User = {
+export interface User {
     name: string;
     age: number;
     occupation: string;
@@ -84,14 +45,14 @@ export type User = {
 
 export const users: User[] = [
     {
-        name: 'Max Mustermann',
+        name: "Max Mustermann",
         age: 25,
-        occupation: 'Chimney sweep'
+        occupation: "Chimney sweep"
     },
     {
-        name: 'Kate Müller',
+        name: "Kate Müller",
         age: 23,
-        occupation: 'Astronaut'
+        occupation: "Astronaut"
     }
 ];
 
@@ -99,9 +60,5 @@ export function logPerson(user: User) {
     console.log(` - ${user.name}, ${user.age}`);
 }
 
-console.log('Users:');
+console.log("Users:");
 users.forEach(logPerson);
-
-
-// In case you are stuck:
-// https://www.typescriptlang.org/docs/handbook/2/objects.html
