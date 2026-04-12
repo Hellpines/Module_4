@@ -4,7 +4,7 @@ Intro:
 
     For some unknown reason most of our developers left
     the company. We need to actively hire now.
-    In the media we've read that companies that invent
+    In the media we"ve read that companies that invent
     and publish new technologies attract more potential
     candidates. We need to use this opportunity and
     invent and publish some npm packages. Following the
@@ -34,26 +34,16 @@ function toFunctional<T extends Function>(func: T): Function {
         return function(this: unknown) {
             const newCurriedArguments = curriedArgs.concat(Array.from(arguments));
             if (newCurriedArguments.length > fullArgCount) {
-                throw new Error('Too many arguments');
-            }
-            if (newCurriedArguments.length === fullArgCount) {
+                throw new Error("Too many arguments");
+            } else if (newCurriedArguments.length === fullArgCount) {
                 return func.apply(this, newCurriedArguments);
             }
+
             return createSubFunction(newCurriedArguments);
         };
     }
+    
     return createSubFunction([]);
-}
-
-interface MapperFunc<I, O> {
-    (): MapperFunc<I, O>;
-    (input: I[]): O[];
-}
-
-interface MapFunc {
-    (): MapFunc;
-    <I, O>(mapper: (item: I) => O): MapperFunc<I, O>;
-    <I, O>(mapper: (item: I) => O, input: I[]): O[];
 }
 
 /**
@@ -67,8 +57,32 @@ interface MapFunc {
  *
  * 0 arguments passed: returns itself.
  */
+
+interface MapperFunc<I, O> {
+    (): MapperFunc<I, O>;
+    (input: I[]): O[];
+}
+
+interface MapFunc {
+    (): MapFunc;
+    <I, O>(mapper: (item: I) => O): MapperFunc<I, O>;
+    <I, O>(mapper: (item: I) => O, input: I[]): O[];
+}
+
 export const map = toFunctional(<I, O>(fn: (arg: I) => O, input: I[]) => input.map(fn)) as MapFunc;
 
+/**
+ * 2 arguments passed: returns a new array
+ * which is a result of input being filtered using
+ * the specified filter function.
+ *
+ * 1 argument passed: returns a function which accepts
+ * an input and returns a new array which is a result
+ * of input being filtered using original filter
+ * function.
+ * 
+ * 0 arguments passed: returns itself.
+ */
 
 interface FiltererFunc<I> {
     (): FiltererFunc<I>;
@@ -81,37 +95,7 @@ interface FilterFunc {
     <I>(filterer: (item: I) => boolean, input: I[]): I[];
 }
 
-/**
- * 2 arguments passed: returns a new array
- * which is a result of input being filtered using
- * the specified filter function.
- *
- * 1 argument passed: returns a function which accepts
- * an input and returns a new array which is a result
- * of input being filtered using original filter
- * function.
- *
- * 0 arguments passed: returns itself.
- */
 export const filter = toFunctional(<I>(fn: (item: I) => boolean, input: I[]) => input.filter(fn)) as FilterFunc;
-
-interface ReducerInitialFunc<I, O> {
-    (): ReducerInitialFunc<I, O>;
-    (input: I[]): O;
-}
-
-interface ReducerFunc<I, O> {
-    (): ReducerFunc<I, O>;
-    (initialValue: O): ReducerInitialFunc<I, O>;
-    (initialValue: O, input: I[]): O;
-}
-
-interface ReduceFunc {
-    (): ReduceFunc;
-    <I, O>(reducer: (acc: O, val: I) => O): ReducerFunc<I, O>;
-    <I, O>(reducer: (acc: O, val: I) => O, initialValue: O): ReducerInitialFunc<I, O>;
-    <I, O>(reducer: (acc: O, val: I) => O, initialValue: O, input: I[]): O;
-}
 
 /**
  * 3 arguments passed: reduces input array it using the
@@ -136,9 +120,37 @@ interface ReduceFunc {
  *
  * 0 arguments passed: returns itself.
  */
+
+interface ReducerInitialFunc<I, O> {
+    (): ReducerInitialFunc<I, O>;
+    (input: I[]): O;
+}
+
+interface ReducerFunc<I, O> {
+    (): ReducerFunc<I, O>;
+    (initialValue: O): ReducerInitialFunc<I, O>;
+    (initialValue: O, input: I[]): O;
+}
+
+interface ReduceFunc {
+    (): ReduceFunc;
+    <I, O>(reducer: (acc: O, val: I) => O): ReducerFunc<I, O>;
+    <I, O>(reducer: (acc: O, val: I) => O, initialValue: O): ReducerInitialFunc<I, O>;
+    <I, O>(reducer: (acc: O, val: I) => O, initialValue: O, input: I[]): O;
+}
+
 export const reduce = toFunctional(
     <I, O>(reducer: (acc: O, item: I) => O, initialValue: O, input: I[]) => input.reduce(reducer, initialValue)
 ) as ReduceFunc;
+
+/**
+ * 2 arguments passed: returns sum of a and b.
+ *
+ * 1 argument passed: returns a function which expects
+ * b and returns sum of a and b.
+ *
+ * 0 arguments passed: returns itself.
+ */
 
 interface ArithmeticArgFunc {
     (): ArithmeticArgFunc;
@@ -151,14 +163,6 @@ interface ArithmeticFunc {
     (a: number, b: number): number;
 }
 
-/**
- * 2 arguments passed: returns sum of a and b.
- *
- * 1 argument passed: returns a function which expects
- * b and returns sum of a and b.
- *
- * 0 arguments passed: returns itself.
- */
 export const add = toFunctional((a: number, b: number) => a + b) as ArithmeticFunc;
 
 /**
@@ -170,18 +174,8 @@ export const add = toFunctional((a: number, b: number) => a + b) as ArithmeticFu
  *
  * 0 arguments passed: returns itself.
  */
+
 export const subtract = toFunctional((a: number, b: number) => a - b) as ArithmeticFunc;
-
-interface PropNameFunc<K extends string> {
-    (): PropNameFunc<K>;
-    <O extends {[key in K]: O[K]}>(obj: O): O[K];
-}
-
-interface PropFunc {
-    (): PropFunc;
-    <K extends string>(propName: K): PropNameFunc<K>;
-    <O, K extends keyof O>(propName: K, obj: O): O[K];
-}
 
 /**
  * 2 arguments passed: returns value of property
@@ -193,7 +187,32 @@ interface PropFunc {
  *
  * 0 arguments passed: returns itself.
  */
+
+interface PropNameFunc<O> {
+    (): PropNameFunc<O>;
+    <K extends keyof O>(propName: K): O[K];
+}
+
+interface PropFunc {
+    (): PropFunc;
+    <O extends object>(obj: O): PropNameFunc<O>;
+    <O extends object, K extends keyof O>(obj: O, propName: K): O[K];
+}
+
 export const prop = toFunctional(<O, K extends keyof O>(obj: O, propName: K): O[K] => obj[propName]) as PropFunc;
+
+/**
+ * >0 arguments passed: expects each argument to be
+ * a function. Returns a function which accepts the
+ * same arguments as the first function. Passes these
+ * arguments to the first function, the result of
+ * the first function passes to the second function,
+ * the result of the second function to the third
+ * function... and so on. Returns the result of the
+ * last function execution.
+ *
+ * 0 arguments passed: returns itself.
+ */
 
 type F<A extends unknown[], R> = (...args: A) => R;
 type TR<I, O> = (arg: I) => O;
@@ -211,22 +230,11 @@ interface PipeFunc {
     ): (...args: A1) => R5;
 }
 
-/**
- * >0 arguments passed: expects each argument to be
- * a function. Returns a function which accepts the
- * same arguments as the first function. Passes these
- * arguments to the first function, the result of
- * the first function passes to the second function,
- * the result of the second function to the third
- * function... and so on. Returns the result of the
- * last function execution.
- *
- * 0 arguments passed: returns itself.
- */
 export const pipe: PipeFunc = function (...functions: Function[]) {
     if (arguments.length === 0) {
         return pipe;
     }
+
     return function subFunction() {
         let nextArguments = Array.from(arguments);
         let result;
@@ -234,6 +242,7 @@ export const pipe: PipeFunc = function (...functions: Function[]) {
             result = func(...nextArguments);
             nextArguments = [result];
         }
+
         return result;
     };
 };

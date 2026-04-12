@@ -1,6 +1,4 @@
-import 'date-wizard';
-
-declare module 'date-wizard' {
+declare module "date-wizard" {
     export function pad(ind : number) : string;
     export interface DateDetails {
         year: number;

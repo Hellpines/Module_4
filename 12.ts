@@ -1,4 +1,4 @@
-declare module 'stats' {
+declare module "stats" {
     type Comparator<T> = (a: T, b: T) => number;
     type ValueExtractor<T> = (item: T) => number;
 

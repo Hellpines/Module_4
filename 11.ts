@@ -1,4 +1,4 @@
-declare module 'str-utils' {
+declare module "str-utils" {
     type StrFunc = (input: string) => string
 
     export const strReverse: StrFunc;

@@ -2,7 +2,7 @@
 
 Intro:
 
-    Our attempt to Open Source didn't work quite as
+    Our attempt to Open Source didn"t work quite as
     expected. It turned out there were already many
     existing functional JS libraries.
 
@@ -14,7 +14,7 @@ Intro:
     financing even though we believe our idea is
     great.
 
-    It's time to shine for the last time and publish
+    It"s time to shine for the last time and publish
     our new invention: object-constructor as our CTO
     named it. A small library which helps
     manipulating an object.
@@ -29,7 +29,7 @@ Exercise:
 
 type ObjectWithNewProp<T, K extends string, V> = T & {[NK in K]: V};
 
-export class ObjectManipulator<T> {
+export class ObjectManipulator<T extends object> {
     constructor(protected obj: T) {}
 
     public set<K extends string, V>(key: K, value: V): ObjectManipulator<ObjectWithNewProp<T, K, V>> {
